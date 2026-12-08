@@ -1,0 +1,20 @@
+{
+  "name": "qwen4-benchmark",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Monorepo que agrega os subprojetos do benchmark: forecast, pokeatlas, restaurant-menu e task-app.",
+  "type": "module",
+  "scripts": {
+    "install:all": "node scripts/run-all.mjs install",
+    "build:all": "node scripts/run-all.mjs run build",
+    "lint:all": "node scripts/run-all.mjs run lint --if-present",
+    "typecheck:all": "node scripts/run-all.mjs run typecheck --if-present",
+    "dev:forecast": "npm --prefix forecast run dev",
+    "dev:pokeatlas": "npm --prefix pokeatlas run dev",
+    "dev:restaurant-menu": "npm --prefix restaurant-menu run dev",
+    "dev:task-app": "npm --prefix task-app run dev"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

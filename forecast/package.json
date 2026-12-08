@@ -1,0 +1,25 @@
+{
+  "name": "clima-agora",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Clima Agora — previsão do tempo com Open-Meteo: condições atuais, próximas 24 horas, 7 dias, favoritos e °C/°F.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

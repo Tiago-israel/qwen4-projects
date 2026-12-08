@@ -1,0 +1,1080 @@
+/* ==========================================================================
+   PokéAtlas — estilos da aplicação.
+   ========================================================================== */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__main {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+  flex: 1;
+  padding-bottom: 3rem;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.app-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 0;
+  margin-bottom: 1.5rem;
+}
+
+.app-header__inner {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.app-header__title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.app-header__subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.app-header__favorites {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.app-header__favorites-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+  fill: var(--color-primary);
+}
+
+/* O contador dá um pequeno pop quando a quantidade muda. */
+.app-header__favorites-count {
+  display: inline-block;
+  animation: count-pop 0.28s var(--ease-spring);
+}
+
+@keyframes count-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Aviso de armazenamento ---------- */
+
+.app__storage-warning {
+  background: #fff7e6;
+  border: 1px solid #f0d9a8;
+  color: #7a5b12;
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Busca e filtros ---------- */
+
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.5rem;
+}
+
+.search-filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.search-filters__field--search {
+  flex: 1 1 260px;
+}
+
+.search-filters__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.search-filters__input {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  padding: 0.55rem 0.85rem;
+  font-size: 1rem;
+  width: 100%;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.search-filters__input:hover {
+  border-color: #cfc8b8;
+}
+
+/* ---------- Select customizado (tipo) ---------- */
+
+.type-select {
+  position: relative;
+  min-width: 180px;
+}
+
+.type-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  padding: 0.55rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.type-select__trigger:hover {
+  border-color: #cfc8b8;
+}
+
+.type-select__trigger[aria-expanded="true"] {
+  border-color: var(--color-primary);
+}
+
+.type-select__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--type-color, #94a3b8);
+  flex-shrink: 0;
+}
+
+.type-select__value {
+  flex: 1;
+  text-align: left;
+}
+
+.type-select__chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.type-select__trigger[aria-expanded="true"] .type-select__chevron {
+  transform: rotate(180deg);
+}
+
+.type-select__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 0.35rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-hover);
+  animation: select-in 0.16s var(--ease-out);
+}
+
+@keyframes select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+.type-select__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.type-select__option.is-active {
+  background: var(--color-surface-muted);
+}
+
+.type-select__option.is-selected {
+  color: var(--color-primary);
+}
+
+.type-select__option-label {
+  flex: 1;
+  text-align: left;
+}
+
+.type-select__check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.search-filters__favorites {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.search-filters__favorites input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform 120ms var(--ease-out);
+}
+
+/* Feedback tátil imediato ao pressionar. */
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn--outline {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.btn--ghost:hover {
+  color: var(--color-primary);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--favorite {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  width: 100%;
+}
+
+.btn--favorite:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--favorite--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--favorite--active:hover {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+/* ---------- Resultados ---------- */
+
+.results {
+  margin-bottom: 1rem;
+}
+
+.results__title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.results__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.results__count,
+.results__page {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Grade e cards ---------- */
+
+.pokemon-grid {
+  display: grid;
+  /* 320 px → 1 coluna; celulares maiores → até 2; tablet → ~3; desktop → 4+. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 1.1rem;
+}
+
+.pokemon-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  /* Entrada em cascata pelo índice (teto em 12 passos). `backwards` segura o
+     estado inicial durante o delay e devolve o controle à transição de hover
+     assim que a animação termina. */
+  animation: card-in 0.35s var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 11) * 28ms);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pokemon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Feedback tátil imediato ao pressionar o card. */
+.pokemon-card:active {
+  transform: scale(0.985);
+}
+
+/* Zoom sutil na imagem reforça o hover sem mexer no layout. */
+.pokemon-image {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.pokemon-card:hover .pokemon-image {
+  transform: scale(1.04);
+}
+
+/* Botão invisível cobrindo o card: abre os detalhes sem aninhar elementos
+   interativos (o botão de favorito fica acima, com z-index maior). */
+.pokemon-card__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: none;
+  background: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.pokemon-card__open:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.pokemon-card__media {
+  background: color-mix(in srgb, var(--type-color, #94a3b8) 14%, #ffffff);
+  padding: 1rem 1rem 0.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.pokemon-image {
+  width: 100%;
+  height: auto;
+}
+
+.pokemon-image--card {
+  max-width: 170px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pokemon-image--dialog {
+  max-width: 150px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pokemon-image--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 1;
+  max-width: 170px;
+  margin-inline: auto;
+}
+
+.pokemon-image__placeholder-text {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.pokemon-card__info {
+  padding: 0.75rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.pokemon-card__number {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pokemon-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Botão de favorito — ação separada da abertura de detalhes. */
+.pokemon-card__favorite {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text-muted);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.pokemon-card__favorite:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: scale(1.06);
+}
+
+.pokemon-card__favorite:active {
+  transform: scale(0.88);
+}
+
+/* Confirmação do salvamento: pop rápido no coração ao favoritar. */
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pokemon-card__favorite--active .pokemon-card__favorite-icon {
+  animation: heart-pop 0.3s var(--ease-out);
+}
+
+.btn--favorite--active svg {
+  animation: heart-pop 0.3s var(--ease-out);
+}
+
+.pokemon-card__favorite--active {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.pokemon-card__favorite-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.pokemon-card__favorite--active .pokemon-card__favorite-icon {
+  fill: currentColor;
+}
+
+/* Skeletons estáticos (sem animação contínua). */
+.card-skeleton {
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+.card-skeleton--page {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.card-skeleton--image {
+  aspect-ratio: 1;
+  max-width: 170px;
+  margin: 1rem auto 0.5rem;
+}
+
+.card-skeleton--line {
+  height: 14px;
+  width: 70%;
+  margin: 0.6rem 1rem;
+}
+
+.card-skeleton--short {
+  width: 45%;
+}
+
+.pokemon-card--skeleton {
+  min-height: 280px;
+}
+
+.pokemon-card--error {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  min-height: 280px;
+}
+
+.pokemon-card__error-text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Etiquetas de tipo ---------- */
+
+.type-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--type-color, #94a3b8) 22%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--type-color, #94a3b8) 45%, #ffffff);
+}
+
+.type-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--type-color, #94a3b8);
+  flex-shrink: 0;
+}
+
+.type-badge--empty {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Paginação ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination__status {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Estados de carregamento, erro e vazio ---------- */
+
+.loading-state__text {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.error-state__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-primary);
+}
+
+.error-state__message {
+  font-weight: 600;
+  max-width: 46ch;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.empty-state__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-text-muted);
+}
+
+.empty-state__title {
+  font-size: 1.15rem;
+}
+
+.empty-state__text {
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+
+/* Containers de estado entram com fade discreto (uma vez por mudança). */
+.loading-state,
+.error-state,
+.empty-state {
+  animation: state-in 0.25s var(--ease-out) backwards;
+}
+
+@keyframes state-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Modal de detalhes ---------- */
+
+.details-dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(600px, calc(100vw - 2rem));
+  max-height: min(88dvh, 900px);
+  overflow-y: auto;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 24px 60px rgba(20, 22, 28, 0.35);
+  animation: dialog-in 0.24s var(--ease-out);
+}
+
+.details-dialog::backdrop {
+  background: rgba(24, 26, 32, 0.55);
+  animation: backdrop-in 0.24s var(--ease-out);
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Saída mais contida que a entrada (menos deslocamento), com ease-in;
+   o desmontagem acontece depois da animação (classe aplicada via React). */
+.details-dialog--closing {
+  animation: dialog-out 0.18s var(--ease-in) forwards;
+}
+
+.details-dialog--closing::backdrop {
+  animation: backdrop-out 0.18s var(--ease-in) forwards;
+}
+
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.details-dialog__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.details-dialog__close:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.details-dialog__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.details-dialog__header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--type-color, #94a3b8) 16%, #ffffff);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.details-dialog__number {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-dialog__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0.1rem 0 0.5rem;
+  line-height: 1.2;
+}
+
+.details-dialog__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.details-dialog__measures {
+  display: flex;
+  gap: 1rem;
+}
+
+.details-dialog__measures > div {
+  flex: 1;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+}
+
+.details-dialog__measures dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.details-dialog__measures dd {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.details-dialog__section h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.details-dialog__missing {
+  color: var(--color-text-muted);
+}
+
+.details-dialog__loading,
+.details-dialog__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* ---------- Habilidades ---------- */
+
+.abilities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.abilities-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.abilities-list__hidden {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Estatísticas ---------- */
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.stats-list__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 150px) 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stats-list__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.stats-list__value {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stats-list__track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.stats-list__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary), #e8590c);
+  /* A largura é limitada a 100% pelo componente; o valor numérico fica fora
+     da barra e permanece visível mesmo no limite da escala. */
+}
+
+.stats-list__number {
+  min-width: 3ch;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Rodapé ---------- */
+
+.app__footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.app__footer-link {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 640px) {
+  .app-header__inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .search-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Em coluna, o flex-basis de 260px atuaria como altura e criaria um
+     espaço vazio grande; em coluna o campo ocupa só o necessário. */
+  .search-filters__field--search {
+    flex: none;
+  }
+
+  .type-select {
+    width: 100%;
+  }
+
+  .search-filters__submit,
+  .search-filters__clear {
+    width: 100%;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stats-list__row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .details-dialog__header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .details-dialog__measures {
+    flex-direction: column;
+  }
+}
