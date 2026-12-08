@@ -24,3 +24,6 @@ Thumbs.db
 !.vscode/extensions.json
 *.suo
 *.sw?
+
+# Configuração local do Claude Code
+.claude/

@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/Tiago-israel/qwen4-projects",
+  "hub": {
+    "port": 5170
+  },
+  "projects": [
+    {
+      "id": "forecast",
+      "name": "Clima Agora",
+      "tagline": "Previsão do tempo",
+      "description": "Busca de cidades, condições atuais, próximas 24 horas e 7 dias, cidades favoritas e alternância entre °C e °F. Dados da Open-Meteo.",
+      "stack": ["React 19", "TypeScript", "Vite"],
+      "port": 5171,
+      "color": "#3b8fe0"
+    },
+    {
+      "id": "pokeatlas",
+      "name": "PokéAtlas",
+      "tagline": "Catálogo de Pokémon",
+      "description": "Busca por nome ou número, filtro por tipo, paginação, favoritos salvos no navegador e modal de detalhes. Dados da PokéAPI.",
+      "stack": ["React 19", "TypeScript", "Vite"],
+      "port": 5172,
+      "color": "#e5484d"
+    },
+    {
+      "id": "restaurant-menu",
+      "name": "Wok & Roll",
+      "tagline": "Landing page de restaurante",
+      "description": "Página de um restaurante asiático: prato em destaque, barra de reservas, pratos populares, menu completo, chamada para o app e newsletter.",
+      "stack": ["React 18", "Vite 5"],
+      "port": 5173,
+      "color": "#f2b632"
+    },
+    {
+      "id": "task-app",
+      "name": "Tarefas",
+      "tagline": "Gerenciador de tarefas",
+      "description": "Criar, concluir, editar e excluir tarefas, com filtros, desfazer exclusão e reordenação por arrasto. Animações e microinterações com motion.",
+      "stack": ["React 19", "Tailwind CSS 4", "motion", "Vite"],
+      "port": 5174,
+      "color": "#7a6ff0"
+    }
+  ]
+}
