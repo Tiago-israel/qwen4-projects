@@ -53,6 +53,21 @@ export default function PokemonDetailsDialog({
     onCloseRef.current = onClose
   })
 
+  // Trava o scroll da página atrás enquanto o modal está aberto: o viewport
+  // vaza overflow hidden e a posição é restaurada ao fechar. O salto de layout
+  // quando a barra some é evitado pelo scrollbar-gutter em global.css.
+  // O cleanup roda na desmontagem, que só acontece com o modal fechado.
+  useEffect(() => {
+    const html = document.documentElement
+    const previousOverflow = html.style.overflow
+    const scrollY = window.scrollY
+    html.style.overflow = "hidden"
+    return () => {
+      html.style.overflow = previousOverflow
+      window.scrollTo(0, scrollY)
+    }
+  }, [])
+
   // Solicitação de fechamento (botão, backdrop ou Escape): reproduz uma saída
   // rápida antes de fechar de fato. Com movimento reduzido, fecha na hora.
   const requestClose = useCallback(() => {

@@ -37,6 +37,9 @@
 
 html {
   color-scheme: light;
+  /* Reserva o espaço da barra de rolagem: evita salto de layout quando o
+     modal trava o scroll da página. */
+  scrollbar-gutter: stable;
 }
 
 body {
