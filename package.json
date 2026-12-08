@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "description": "Hub React que reúne os apps do benchmark Qwen4: forecast, pokeatlas, restaurant-menu e task-app.",
   "type": "module",
+  "homepage": "https://qwen4-projects-one.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tiago-israel/qwen4-projects.git"
+  },
   "scripts": {
     "dev": "vite",
     "dev:all": "node scripts/dev-all.mjs",

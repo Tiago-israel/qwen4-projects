@@ -4,6 +4,8 @@ Hub React que reúne os apps do benchmark Qwen4. Em uma única tela você escolh
 um app, vê ele rodando ao vivo, testa em largura de computador, tablet ou
 celular e abre em tela cheia.
 
+**Site publicado:** <https://qwen4-projects-one.vercel.app/>
+
 Cada app continua independente, com seu próprio `package.json`, lockfile e
 README. Eles usam versões diferentes de React e Vite, por isso não formam um
 único workspace.
@@ -74,7 +76,8 @@ basta `npm install` na raiz em ambientes limpos como CI e Vercel.
 ### Publicar na Vercel
 
 Importe o repositório sem alterar nada: o comando de build é `npm run build` e
-a pasta de saída é `dist`.
+a pasta de saída é `dist`. A versão atual está em
+<https://qwen4-projects-one.vercel.app/>.
 
 ## Outros comandos
 
