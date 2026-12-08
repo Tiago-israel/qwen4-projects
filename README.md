@@ -66,7 +66,15 @@ npm run preview
 
 `npm run build` compila o hub em `dist/` e cada app em `dist/apps/<pasta>/`
 (com caminhos relativos), então o resultado pode ser publicado como um site
-estático em qualquer subpasta. `npm run build:hub` compila só o hub, sem os apps.
+estático em qualquer subpasta. Se as dependências de algum app ainda não
+estiverem instaladas, o build as instala (`npm ci`) antes de compilar, então
+basta `npm install` na raiz em ambientes limpos como CI e Vercel.
+`npm run build:hub` compila só o hub, sem os apps.
+
+### Publicar na Vercel
+
+Importe o repositório sem alterar nada: o comando de build é `npm run build` e
+a pasta de saída é `dist`.
 
 ## Outros comandos
 

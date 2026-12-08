@@ -22,8 +22,11 @@ if (!run("npm run build:hub", root)) fail("Falha ao compilar o hub.");
 for (const project of projects) {
   const cwd = projectDir(project);
 
+  // Em ambientes limpos (CI, Vercel) só as dependências da raiz foram instaladas.
   if (!existsSync(join(cwd, "node_modules"))) {
-    fail(`${project.id}: dependências não instaladas. Rode "npm run install:all".`);
+    const install = existsSync(join(cwd, "package-lock.json")) ? "npm ci" : "npm install";
+    console.log(`\n▶ ${project.id}: ${install} (dependências não instaladas)`);
+    if (!run(install, cwd)) fail(`Falha ao instalar as dependências de ${project.id}.`);
   }
 
   console.log(`\n▶ ${project.id}: npm run build -- --base=./`);
