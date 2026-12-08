@@ -193,6 +193,21 @@ export default function App() {
     [filteredEntries, safePage],
   )
 
+  // Ao trocar de página, a tela volta ao topo (a paginação fica abaixo da
+  // grade) para os novos resultados ficarem visíveis. Movimento reduzido
+  // faz o corte na hora.
+  const goToPreviousPage = useCallback(() => {
+    setPage(Math.max(1, safePage - 1))
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })
+  }, [safePage])
+
+  const goToNextPage = useCallback(() => {
+    setPage(Math.min(totalPages, safePage + 1))
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })
+  }, [safePage, totalPages])
+
   // ------------------------------------------------------------------
   // Detalhes somente da página atual, em paralelo (máx. 6 requisições).
   // Falha de um item não esconde os demais; requisições antigas são
@@ -356,8 +371,8 @@ export default function App() {
               <Pagination
                 page={safePage}
                 totalPages={totalPages}
-                onPrevious={() => setPage(Math.max(1, safePage - 1))}
-                onNext={() => setPage(Math.min(totalPages, safePage + 1))}
+                onPrevious={goToPreviousPage}
+                onNext={goToNextPage}
               />
             </>
           )
