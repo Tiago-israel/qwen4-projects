@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { formatStatValue } from "../utils/formatPokemon"
 import type { PokemonStat } from "../types/pokemon"
 
@@ -27,7 +28,7 @@ interface PokemonStatsProps {
 export default function PokemonStats({ stats }: PokemonStatsProps) {
   return (
     <dl className="stats-list">
-      {STAT_ORDER.map(({ name, label }) => {
+      {STAT_ORDER.map(({ name, label }, index) => {
         const match = stats.find((stat) => stat.stat.name === name)
         const baseStat = match !== undefined ? match.base_stat : null
         const value =
@@ -36,7 +37,11 @@ export default function PokemonStats({ stats }: PokemonStatsProps) {
           value === null ? 0 : Math.min(100, Math.max(0, (value / STAT_MAX) * 100))
 
         return (
-          <div className="stats-list__row" key={name}>
+          <div
+            className="stats-list__row"
+            key={name}
+            style={{ "--row-i": index } as CSSProperties}
+          >
             <dt className="stats-list__label">{label}</dt>
             <dd className="stats-list__value">
               <span className="stats-list__track" aria-hidden="true">

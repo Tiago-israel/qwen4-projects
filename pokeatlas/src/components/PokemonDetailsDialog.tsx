@@ -148,15 +148,20 @@ export default function PokemonDetailsDialog({
   const displayName = details
     ? formatPokemonName(details.name)
     : `Pokémon #${formatPokemonNumber(pokemonId)}`
-  const firstType = details?.types[0]
-  const tintStyle = firstType
-    ? ({ "--type-color": getTypeInfo(firstType.type.name).color } as CSSProperties)
-    : undefined
+  // Cores dos tipos do Pokémon para o gradiente de fundo do modal
+  // (--type-a / --type-b; um tipo único repete a cor em b).
+  const colorOf = (name: string | undefined) =>
+    name ? getTypeInfo(name).color : "#94a3b8"
+  const dialogStyle = {
+    "--type-a": colorOf(details?.types[0]?.type.name),
+    "--type-b": colorOf(details?.types[1]?.type.name ?? details?.types[0]?.type.name),
+  } as CSSProperties
 
   return (
     <dialog
       ref={dialogRef}
       className={`details-dialog${isClosing ? " details-dialog--closing" : ""}`}
+      style={dialogStyle}
       aria-labelledby={details ? "details-dialog-title" : undefined}
       aria-label={details ? undefined : `Detalhes de ${displayName}`}
       tabIndex={-1}
@@ -194,7 +199,7 @@ export default function PokemonDetailsDialog({
 
       {status === "ready" && details && (
         <>
-          <header className="details-dialog__header" style={tintStyle}>
+          <header className="details-dialog__header">
             <PokemonImage pokemon={details} size="dialog" />
             <div className="details-dialog__identity">
               <p className="details-dialog__number">#{formatPokemonNumber(details.id)}</p>
